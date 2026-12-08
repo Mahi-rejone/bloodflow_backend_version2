@@ -1,0 +1,54 @@
+enum UserRole {
+  ADMIN
+  BLOOD_BANK_MANAGER
+  HOSPITAL_REPRESENTATIVE
+  USER
+}
+
+enum UserStatus {
+  ACTIVE
+  BLOCK
+}
+
+enum BloodRequestStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETE
+}
+
+enum BloodGroup {
+  A_POS
+  A_NEG
+  B_POS
+  B_NEG
+  AB_POS
+  AB_NEG
+  O_POS
+  O_NEG
+}
+
+enum DonationStatus {
+  IN_PROGRESS
+  CONFIRMED
+}
+
+enum NotificationStatus {
+  EVERYONE
+  SPECIFIC
+}
+
+enum PaymentStatus {
+  PENDING
+  PROCESSING
+  PAID
+  FAILED
+  CANCELLED
+}
+
+enum EmergencyAlertStatus {
+  SENT
+  ACCEPTED
+  DECLINED
+  // The request no longer needs donors (fully pledged or fulfilled).
+  EXPIRED
+}

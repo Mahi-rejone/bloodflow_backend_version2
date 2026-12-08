@@ -1,0 +1,12 @@
+node_modules
+dist
+.vercel
+generated
+
+# env
+.env*
+!.env.example
+
+# misc
+*.log
+.DS_Store

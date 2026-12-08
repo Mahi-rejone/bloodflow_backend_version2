@@ -1,0 +1,53 @@
+// Last known location of a donor who opted in to emergency alerts.
+// One row per user; overwritten on every update.
+model DonorLocation {
+  userId    String   @id
+  latitude  Float
+  longitude Float
+  accuracy  Float?
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@map("DonorLocations")
+}
+
+// FCM registration token of a device. A token belongs to one user at a time.
+model DeviceToken {
+  id        String   @id @default(uuid())
+  userId    String
+  token     String   @unique
+  platform  String   @default("android")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("DeviceTokens")
+}
+
+// One row per (request, donor) so a donor is alerted at most once per request.
+model EmergencyAlert {
+  id          String               @id @default(uuid())
+  requestId   String
+  donorId     String
+  // 0 = notified because they are registered in the hospital's district;
+  // 1-3 = alerted because their live location was inside that ring.
+  ring        Int
+  distanceKm  Float?
+  // A donor gets at most one urgent alert per request. A district notice sent
+  // before the emergency began (urgent = false) can still be upgraded.
+  urgent      Boolean              @default(true)
+  // When the push was sent. Null = not pushed yet (held back by quiet hours
+  // or the daily limit); the scheduler sends it later.
+  pushedAt    DateTime?
+  status      EmergencyAlertStatus @default(SENT)
+  sentAt      DateTime             @default(now())
+  respondedAt DateTime?
+  request     BloodRequest         @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  donor       User                 @relation(fields: [donorId], references: [id], onDelete: Cascade)
+
+  @@unique([requestId, donorId])
+  @@index([requestId])
+  @@index([donorId])
+  @@map("EmergencyAlerts")
+}
